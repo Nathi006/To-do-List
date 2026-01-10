@@ -62,3 +62,13 @@ h1, h2{
     background-color: lightblue;
     cursor: pointer;
 }
+@media (max-width: 576px) {
+    .input{
+        width: 300px;
+        margin-right: 5px;
+    }
+    .list li{
+        width: 400px;
+    }
+    
+}

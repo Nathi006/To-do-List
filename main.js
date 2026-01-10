@@ -18,13 +18,7 @@ function addTask(e){
     todoList.appendChild(li);
     saveTodo();
     textInput.value = "";
-    //HANDLE TASK DELETION
-    const deleteBtn = li.querySelector(".delete");
-    deleteBtn.addEventListener("click",()=>{
-        li.remove();//remove from UI
-        todos = todos.filter((elem)=> elem !== inputValue);
-        saveTodo();//save the new list on localstorage
-    });
+
 }
 //save the items to localstorage
 function saveTodo(){
@@ -45,5 +39,14 @@ function displayTodos(){
     });
 
 }
+todoList.addEventListener("click", (e)=>{
+    if (e.target.classList.contains("delete")){
+        const taskItem = e.target.parentElement;
+        const taskText = taskItem.firstChild.textContent.trim();
 
+        taskItem.remove();
+        todos = todos.filter(task=> task !== taskText);
+        saveTodo();
+    }
+});
 taskBtn.addEventListener("click", addTask);
